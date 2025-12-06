@@ -1,0 +1,34 @@
+DeviceProperty.hw_version max_size:50 fixed_length:true
+DeviceProperty.cartridge_version_list max_count:100
+
+DeviceConfig.nbr_of_cartridges int_size:IS_16
+DeviceConfig.provisioned_peer_list max_count:8
+DeviceConfig.pwrmng_last_state int_size:IS_16
+
+AccVibCalibration.acc_x int_size:IS_16
+AccVibCalibration.acc_y int_size:IS_16
+AccVibCalibration.acc_z int_size:IS_16
+AccVibCalibration.vib_mv int_size:IS_16
+
+MotorControlConfig.speed_rpm int_size:IS_16
+MotorControlConfig.shake_amplitude int_size:IS_8
+MotorControlConfig.shake_times int_size:IS_16
+
+VibControlConfig.ramp_en int_size:IS_16
+VibControlConfig.priming_sec int_size:IS_16
+VibControlConfig.wait_time_sec int_size:IS_16
+VibControlConfig.fwd_en int_size:IS_16
+VibControlConfig.pwm_mV int_size:IS_16
+VibControlConfig.desired_range_mG int_size:IS_16
+
+LogConfig.nbr_of_total_errors int_size:IS_16
+LogConfig.nbr_of_new_errors int_size:IS_16
+LogConfig.nbr_of_total_f_events int_size:IS_16
+LogConfig.nbr_of_new_f_events int_size:IS_16
+LogConfig.nbr_of_total_d_events int_size:IS_16
+LogConfig.nbr_of_new_d_events int_size:IS_16
+LogConfig.nbr_of_total_dispenses int_size:IS_16
+LogConfig.nbr_of_new_dispenses int_size:IS_16
+LogConfig.nbr_of_total_test_events int_size:IS_16
+
+NumberOfLogs.nbr_of_logs int_size:IS_16

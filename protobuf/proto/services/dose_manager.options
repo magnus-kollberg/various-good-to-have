@@ -1,0 +1,16 @@
+///////////////////////////////////////////////////////////////////////////////////////////
+//
+// Dose manager messages
+//
+// Define message data type size
+//
+///////////////////////////////////////////////////////////////////////////////////////////
+
+
+DeviceInformation.hw_version max_size:50 fixed_length:true
+DeviceInformation.fw_version max_size:50 fixed_length:true
+DeviceInformation.sw_version max_size:50 fixed_length:true
+DeviceInformation.manufacturer_name max_size:50 fixed_length:true
+DeviceInformation.device_name max_size:50 fixed_length:true
+
+DeviceStatus.battery_percentage int_size:IS_8

@@ -1,0 +1,121 @@
+///////////////////////////////////////////////////////////////////////////////////////////
+//
+// Event service
+//
+// These messages are used for:
+//  - Events stored in external FLASH memory.
+//  - BLE event service
+//
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+syntax = "proto3";
+
+option go_package = "gitlab.com/svensson/common/common-device-data-models.git/generated/go/services";
+option csharp_namespace = "BluetoothLEExplorer.services";
+
+import "common/common.proto";
+import "common/constants.proto";
+
+///////////////////////////////////////////////////////////////////////////////////////////
+// Internal event data
+
+message CartridgeEventData {
+    SerialNr cartridge_serial_nr = 1;
+    uint32 batch_id = 2;
+    float original_volume_mg =  3;
+    float remaining_volume_mg = 4;
+    uint32 dose_size_revs = 5;
+    Time cartridge_end_of_life = 6;
+}
+
+message BleEventData {
+    bytes mac_address = 1;
+}
+
+message FunctionalEvent {
+    Time timestamp = 1;
+    uint32 index = 2;
+    FUNCTONAL_EVENT event_type = 3;
+    oneof event_data {
+        CartridgeEventData cartridge = 4;
+    }
+}
+
+message DeviceEvent {
+    Time timestamp =  1;
+    uint32 index = 2;
+    DEVICE_EVENT event_type = 3;
+    oneof event_data {
+        BleEventData ble = 4;
+    }
+}
+
+message DispenseEvent {
+    Time timestamp = 1;
+    uint32 index = 2;
+    CartridgeEventData cartridge = 3;
+    uint32 dispense_time_ms = 4;
+    DOSE_STATUS dose_status = 5;
+    DispenseAngle angle = 6;
+    ERROR_EVENT error_event = 7;
+}
+
+message TestEventDispense {
+    SerialNr cartridge_serial_nr = 1;
+    uint32 num_f_revs = 2;              // Number of set forward revolution
+    uint32 last_f_pos = 3;              // The actual last foward position
+    uint32 total_time_ms = 4;           // Total dispense time in ms
+    uint32 motor_pwm_percent = 5;       // Average motor pwm duty cycle during forward  
+    uint32 vib_amp_milli_gravity = 6;   // vibration amplitude in milli gravity
+    uint32 vib_time_ms = 7;             // Steady vibration time in ms
+    uint32 battery_mv = 8;              // Battery voltage before dispensing
+    uint32 angle_degrees = 9;           // Average device angle during dispensing
+    bool angle_is_in_range = 10;        // Is the angle outside the acceptant range during dispensing
+}
+
+message TestEventMotorLog {
+    uint32 num_r_revs_final = 1;
+    uint32 final_r_last_pos = 2;
+    uint32 initial_r_last_pos = 3;
+    SerialNr cartridge_serial_nr = 4;
+}
+
+message TestEventBattery {
+    uint32 mv = 1;
+    uint32 state = 2;
+}
+
+message TestEvent {
+    Time timestamp = 1;
+    uint32 index = 2;
+    TEST_EVENT event_type = 3;
+    oneof event_data {
+        TestEventDispense dispense = 4;
+        TestEventMotorLog motor = 5;
+        TestEventBattery battery = 6;
+    }
+}
+
+message ErrorEvent {
+    Time timestamp = 1;
+    uint32 index = 2;
+    ERROR_EVENT event_type = 3;
+    SerialNr cartridge_serial_nr = 4;
+    ERROR_SEVERITY severity = 5;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+// External events
+
+message EventService {
+    oneof event {
+        FunctionalEvent functional = 1;
+        DeviceEvent device = 2;
+        DispenseEvent dispense = 3;
+        TestEvent test = 4;
+    }
+}
+
+message ErrorService {
+    ErrorEvent error = 1;
+}

@@ -1,0 +1,28 @@
+///////////////////////////////////////////////////////////////////////////////////////////
+//
+// Common cartridge data table messages
+//
+// Define message data type size
+//
+///////////////////////////////////////////////////////////////////////////////////////////
+
+
+DoseToRev.num_revs int_size:IS_32
+
+SerialNr.unique_id max_size:19 fixed_length:true
+
+Version.major int_size:IS_8
+Version.minor int_size:IS_8
+
+Formulation.max_usage_days int_size:IS_16
+
+PinCodeConfig.pin_code int_size:IS_16
+
+Dispense.counter int_size:IS_16
+Dispense.error_counter int_size:IS_8
+
+DispenseAngle.min int_size:IS_8
+DispenseAngle.max int_size:IS_8
+DispenseAngle.average int_size:IS_8
+
+DosingRegimen.dose_count_over_period int_size:IS_16

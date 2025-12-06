@@ -1,0 +1,53 @@
+///////////////////////////////////////////////////////////////////////////////////////////
+//
+// Dose manager service
+//
+// These messages are used by BLE dose manager service
+//
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+syntax = "proto3";
+
+option go_package = "gitlab.com/svensson/common/common-device-data-models.git/generated/go/services";
+option csharp_namespace = "BluetoothLEExplorer.services";
+
+import "common/common.proto";
+import "common/constants.proto";
+import "CA0101001/CA0101001.proto";
+import "CA0103001/CA0103001.proto";
+
+message DeviceInformation {
+    Time production_date = 1;
+    Time expiry_date = 2;
+    SerialNr serial_nr = 3;
+    string hw_version = 4;
+    string fw_version = 5;
+    string sw_version = 6;
+    string manufacturer_name = 7;
+    string device_name = 8;
+}
+
+message DeviceStatus {
+    DOSE_STATUS dose_status = 1;
+    uint32 battery_voltage_mv = 2;
+    bool charger_connected = 3;
+    CARTRIDGE_STATUS ca_status = 4;
+    Time device_time = 5;
+    uint32 battery_percentage = 6;
+}
+
+message CartridgeInformation {
+    oneof ca {
+        CA0101001.CartridgeDataTable CA0101001 = 1; // AMBER_1
+        CA0103001.CartridgeDataTable CA0103001 = 2; // CORAL
+    }
+}
+
+message Statistics {
+    uint32 dispense_counter = 1;
+    uint32 dispense_time_ms_min = 2;
+    uint32 dispense_time_ms_max = 3;
+    uint32 battery_min_voltage_mv = 4;
+    uint32 battery_max_voltage_mv = 5;
+    uint32 battery_charge_cycles = 6;
+}

@@ -1,0 +1,108 @@
+///////////////////////////////////////////////////////////////////////////////////////////
+//
+// Device configuration and property
+//
+// These messages are used for:
+//  - Data stored in external FLASH memory.
+//
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+syntax = "proto3";
+
+option go_package = "gitlab.com/svensson/common/common-device-data-models.git/generated/go/device";
+option csharp_namespace = "BluetoothLEExplorer.device";
+
+import "common/common.proto";
+import "common/constants.proto";
+
+message DeviceProperty {
+    Time device_manufacturing_date = 1;
+    Time device_expiry_date = 2;
+    bytes hw_version = 3;                        // Date when the hardware is built
+    SerialNr device_id = 4;
+    repeated Version cartridge_version_list = 5; // Version of supported cartridge
+}
+
+message DeviceConfig {
+    uint32 nbr_of_cartridges = 1;
+    SerialNr current_cartridge_id = 2;
+    SerialNr previous_cartridge_id = 3;
+    PinCodeConfig pin_code_config = 4;
+    bool cartridge_connected = 5;
+    uint32 pwrmng_last_state = 6;
+    bool device_broken = 7;
+    DOSE_STATUS dose_status = 8;
+    int32 rtc_adjustment_sec = 9;
+    Time start_time_day = 10;                   // Time of the current day the CU were started
+    Time start_time_week = 11;                  // Time of the current week the CU were started
+    repeated uint32 provisioned_peer_list = 12; // List of peer ID to check for deletion on startup
+    float dose_size_mg = 13;
+    bool ble_enabled = 14;
+    DosingRegimen regimen = 15;
+}
+
+message AccVibCalibration {
+    int32 acc_x = 1;
+    int32 acc_y = 2;
+    int32 acc_z = 3;
+    uint32 vib_mv = 4;
+}
+
+message MotorControlConfig {
+    bool speed_control_en = 1;   // PID using speed instead of position
+    bool brake_en = 2;           // Brake motor instead of using PID deceleration
+    bool no_deceleration_en = 3; // No deceleration time for forward, move directly to close valve,this will cancel brake function
+    uint32 speed_rpm = 4;        // Motor desired speed
+    uint32 shake_amplitude = 5;  // How far to move in shaking function
+    uint32 shake_times = 6;      // How many times to shake
+    bool zero_err_PID_en = 7;    // New PID parameters to zero the error, apply for position control only
+}
+
+message VibControlConfig {
+    uint32 ramp_en = 1;          // Enable ramp vibration or not
+    uint32 priming_sec = 2;      // vibration amount of time before dispensing motor run
+    uint32 wait_time_sec = 3;    // Delay time after vibration
+    uint32 fwd_en = 4;           // Vibration run during motor forward (valve open)
+    uint32 pwm_mV = 5;           // Vibration motor nominal voltage
+    uint32 desired_range_mG = 6; // Vibration range for calibration
+}
+
+message DispenseConfig {
+    uint32 num_f_revs = 1;
+    uint32 num_r_revs_initial = 2;
+    uint32 num_r_revs_final = 3;
+    uint32 wait_after_done_sec = 4;
+    uint32 num_r_revs_pre = 5;
+    uint32 max_number = 6;
+    bool auto_run = 7;
+}
+
+message TstSwConfig {
+    DispenseConfig dispense_config = 1;
+    MotorControlConfig motor_control = 2;
+    VibControlConfig vib_control = 3;
+}
+
+message NumberOfLogs {
+    LOG_TYPE log_type = 1;
+    LOG_READ_TYPE log_read_type = 2;
+    uint32 nbr_of_logs = 3;
+}
+
+message ReadLogs {
+    NumberOfLogs nbr_of_logs = 1;
+    uint32 index = 2;
+}
+
+message LogConfig {
+    uint32 nbr_of_total_errors = 1;
+    uint32 nbr_of_new_errors = 2;
+    uint32 nbr_of_total_f_events = 3;
+    uint32 nbr_of_new_f_events = 4;
+    uint32 nbr_of_total_d_events = 5;
+    uint32 nbr_of_new_d_events = 6;
+    uint32 nbr_of_total_dispenses = 7;
+    uint32 nbr_of_new_dispenses = 8;
+    uint32 nbr_of_total_test_events = 9;
+    uint32 nbr_of_new_test_events = 10;
+}

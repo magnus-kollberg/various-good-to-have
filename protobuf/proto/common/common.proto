@@ -1,0 +1,94 @@
+///////////////////////////////////////////////////////////////////////////////////////////
+//
+// Common data table messages
+//
+// Good to know:
+// 
+// - Never re-use tag number (field)
+// - Never change the data type of field, add a new one instead
+// - If a tag number is removed set it as reserved
+//
+//  message Foo {
+//    reserved 2, 15, 9 to 11;
+//    reserved "foo", "bar";
+//  }
+//
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+syntax = "proto3";
+
+option go_package = "gitlab.com/svensson/common/common-device-data-models.git/generated/go/common";
+option csharp_namespace = "BluetoothLEExplorer.common";
+
+import "common/constants.proto";
+
+message Time {
+    int64 seconds = 1;
+}
+
+message SerialNr {
+    bytes unique_id = 1;
+}
+
+message Version {
+    uint32 major = 1;
+    uint32 minor = 2;
+}
+
+message DoseToRev {
+    float dose_size_mg = 1; 
+    uint32 num_revs = 2;
+}    
+
+message CartridgeProperty {
+    Time production_date = 1;
+    Time expiry_date = 2;
+    SerialNr serial_nr = 3;
+    Version protobuf_version = 4;
+    Version cartridge_id_key = 5;
+    uint32 batch_id = 6;
+}    
+
+message Formulation {
+    float original_set_dose_size_mg = 1;
+    float original_volume_mg = 2;
+    uint32 max_usage_days = 3;
+}
+
+message Dose {
+    float remaining_volume_mg = 1;
+    float size_mg = 2;
+}
+
+message PinCodeConfig {
+    uint32 pin_code = 1;
+    bool enable = 2;
+    bool lock_out = 3;
+    Time false_entry_time = 4;
+    uint32 false_attempts = 5;
+}
+
+message Dispense {
+    Time last_dispense_time = 1;
+    Time first_dispense_time = 2;
+    uint32 counter = 3;
+    DISPENSE_STATE state = 4;
+    bool is_valve_open = 5;
+    uint32 error_counter = 6;
+}
+
+message PairingInfo {
+    SerialNr ctrl_unit_serial_nr = 1;
+    Time activation_time = 2;
+}
+
+message DispenseAngle {
+    uint32 min = 1;
+    uint32 max = 2;
+    uint32 average = 3;
+}
+
+message DosingRegimen {
+    DOSE_REGIMEN_STATE state = 1;
+    uint32 dose_count_over_period = 2;
+}

@@ -1,0 +1,172 @@
+syntax = "proto3";
+
+option go_package = "gitlab.com/svensson/common/common-device-data-models.git/generated/go/common";
+option csharp_namespace = "BluetoothLEExplorer.common";
+
+enum DOSE_STATUS {
+    FIRST          = 0;
+    SECOND         = 1;
+    SECOND_LOCKOUT = 2;
+    LOCKOUT        = 3;
+}
+
+enum DOSE_REGIMEN_STATE {
+    MANUAL = 0;
+    NORMAL = 1;
+    HALF = 2;
+    HOLD = 3;
+    DOWNDOSE = 4;
+}
+
+enum CARTRIDGE_STATUS {
+    DOCKED = 0;
+    UNDOCKED = 1;
+    /* Cartridge expired */
+    ERROR_EXPIRED = 2;
+    ERROR_USAGE_EXPIRED = 3;
+    /* Errors */
+    ERROR_NOT_SUPPORTED = 4;
+    ERROR_DATA_MISMATCH = 5;
+    ERROR_INACTIVATED = 6;
+    ERROR_INCOMPLETE_DISPENSE = 7;
+    ERROR_NO_MEDICIN_LEFT = 8;
+    /* Cartridge read error*/
+    ERROR_READ = 9;
+    ERROR_CRYPTO = 10;
+    ERROR_PROTOBUF = 11;
+    /* Cartridge connected to wrong control unit */
+    ERROR_WRONG_CONTROL_UNIT = 12;
+    /* Cartridge open valve */
+    ERROR_OPEN_VALVE = 13;
+    ERROR_INVALID_PARAM = 14;
+}
+
+enum DISPENSE_STATE {
+    IDLE         = 0;
+    START        = 1;
+    IN_PROGRESS  = 2;
+    DONE_SUCCESS = 3;
+    DONE_FAULT   = 4;
+}
+
+enum FUNCTONAL_EVENT {
+    CA_REMOVED = 0;
+    CA_INSERTED = 1;
+    DOSE_CHANGED = 2;
+}
+
+enum DEVICE_EVENT {
+    DEVICE_ON = 0; 
+    DEVICE_OFF = 1; 
+    PIN_ENABLED = 2; 
+    PIN_DISABLED = 3;
+    PIN_MODIFIED = 4;
+    BATTERY_LOW = 5;
+    BATTERY_EMPTY = 6;
+    POWER_NORMAL_MODE = 7;
+    POWER_CHARGING = 8;
+    CHARGER_CONNECTED = 9;
+    CHARGER_DISCONNECTED = 10;
+    BLE_BONDED= 11;
+    BLE_UNBONDED = 12;
+}
+
+enum TEST_EVENT {
+    DOSE_DISPENSED = 0;
+    MOTOR_FINAL_REVERSE_ROTATION = 1;
+    BATTERY_VOLTAGE = 2;
+    LAST = 3;
+}
+
+enum ERROR_SEVERITY {
+    LOW = 0;
+    MEDIUM = 1;
+    HIGH = 2;
+}
+
+enum ERROR_EVENT {
+    NO_ERROR = 0;
+    
+    CA_FIRST = 100;                     // Marker for the start of CA error list
+    CA_WRONG_INSERTED = 101;            // Error, CA already docked to other CU
+    CA_EXPIRED = 102;                   // CA expiry date has passed
+    CA_EXCEEDED_USAGE_LIMIT = 103;      // CA has reached end of usage
+    CA_INCOMPATIBLE_INSERTED = 104;     // Error, CA version not supported
+    CA_DATA_INCONSISTENT = 105;         // CA data table mismatch with CA in ext memory
+    CA_DATA_MISSING_IN_EXT_MEM = 106;   // paired CA cannot be found in external memory
+    CA_FLASH_READ_ERROR = 107;          // Read CA data from external memory fail
+    CA_FLASH_WRITE_ERROR = 108;         // Write CA data from external memory fail
+    CA_SIGNATURE_ERROR = 109;           // CA read-only signature verification fail
+    CA_DECRYPTION_ERROR = 110;          // CA red-write data decryption fail
+    CA_ENCRYPTION_ERROR = 111;          // CA red-write data ecryption fail
+    CA_DECODE_ERROR = 112;              // CA protobuf data decode fail
+    CA_ENCODE_ERROR = 113;              // CA protobuf data encode fail
+    CA_VALVE_OPEN = 114;                // Docked CA has open valve and not valid
+    CA_NOT_NEW = 115;                   // Invalid new CA, found same CA SN in Ext memory
+    CA_INACTIVATED = 116;               // This CA is inactivated due to another CA has been docked
+    CA_WRONG_DISPENSE_STATE = 117;      // Docked CA has wrong dispensing state (shall be dispense idl), potential cause is CA undock during dispensing
+    CA_LAST = 118;                      // Marker for the end of CA error list
+
+    CU_FIRST = 200;                                         // Marker for the start of CU error list
+    CU_EXPIRED = 201;                                       // CU has been expired
+    CU_BROKEN = 202;                                        // CU malfunctions and shall not be used. No user interaction is allowed
+    CU_PIN_FAILURE = 203;                                   // Wrong pin-code has been entered more than three timestamp
+    CU_CRYPTO_KEYS_MISSING = 204;                           // Fail to read crypto keys or crypto keys are missing
+    CU_PROV_USER_ID = 205;                                  // Provisioning fail: fail to sign or fail to send claim signature (using user id)
+    CU_PROV_BE_CLAIM_CHAL = 206;                            // Provisioning fail: CU challenge signature is not correct during CU claim process
+    CU_PROV_BE_CU_CHAL = 207;                               // Provisioning fail: CU challenge signature is not correct during CU provisioning check
+    CU_PROV_BE_IOT_CHAL_RESP = 208;                         // Provisioning fail: CU fail to sign or send IOT challenge signature
+    CU_BLE_PM_EVT_CONN_SEC_FAILED = 209;                    // BLE pair error: connection security fail
+    CU_BLE_PM_EVT_STORAGE_FULL = 210;                       // BLE pair error: There is no more room for peer data in flash storage
+    CU_BLE_PM_EVT_ERROR_UNEXPECTED = 211;                   // BLE pair error: An unrecoverable error happened inside Peer Manager
+    CU_BLE_PM_EVT_PEER_DATA_UPDATE_FAILED = 212;            // BLE pair error: piece of peer data could not be stored, updated, or cleared in flash storage
+    CU_BLE_PM_EVT_PEER_DELETE_FAILED = 213;                 // BLE pair error: A peer could not be cleared from flash storage
+    CU_BLE_PM_EVT_PEERS_DELETE_FAILED = 214;                // BLE pair error: A call to @ref pm_peers_delete has failed
+    CU_BLE_PM_EVT_LOCAL_DB_CACHE_APPLY_FAILED = 215;        // BLE pair error: Local database values for a peer (taken from flash storage) were rejected by the SoftDevice
+    CU_BLE_PM_EVT_FLASH_GARBAGE_COLLECTION_FAILED = 216;    // BLE pair error: Garbage collection was attempted but failed.
+    CU_BLE_PM_GET_BOND_DATA_FAILED = 217;                   // BLE pair error: Reading bonded data from flash fail
+    CU_BLE_PM_PEER_DELETE_FAILED = 218;                     // BLE pair error: removing a bond from flash fail
+    CU_BLE_PM_LIST_GET_FAILED = 219;                        // BLE pair error: getting the list of bonded id from flash fail
+    CU_BLE_PM_WHITELIST_SET_FAILED = 220;                   // BLE pair error: set whitelist for adv fail
+    CU_BLE_BLE_CONN_PARAMS_EVT_FAILED = 221;                // BLE connection parameters update fail
+    CU_BLE_BLE_GAP_EVT_TIMEOUT = 222;                       // BLE connection fail: BLE_GAP_EVT_TIMEOUT
+    CU_BLE_BLE_GATTS_EVT_TIMEOUT = 223;                     // BLE connection fail: GATTS_EVT_TIMEOUT
+    CU_BLE_BLE_GATTC_EVT_TIMEOUT = 224;                     // BLE connection fail: GATTC_EVT_TIMEOUT
+    CU_LAST = 225;                                          // Marker for the end of CU error list
+
+    DISPENSE_FIRST = 300;                                   // Marker for the start of Dispensing error list
+    DISPENSE_ABOVE_TARGET = 301;                            // Dispense error: potential too high dose error
+    DISPENSE_BELOW_TARGET = 302;                            // Dispense error: potential too low dose error
+    DISPENSE_CA_BLOCKED = 303;                              // Dispense error: CA is blocked due to dispensing error
+    DISPENSE_MOTOR_STALL_TIMEOUT = 304;                     // Dispense error: Motor cannot move for a certain amout of time
+    DISPENSE_MOTOR_CONTROLLER_TIMEOUT = 305;                // Dispense error: dispensing takes much more time than the expected time
+    DISPENSE_MOTOR_MONITOR_TIMEOUT = 306;                   // Dispense error: Motor has run for too long time during dispensing
+    DISPENSE_MOTOR_ENCODER_ERROR = 307;                     // Dispense error: Motor encoder has not functioned correctly
+    DISPENSE_MOTOR_DRIVER_FAULT_ENABLED = 308;              // Dispense error: Motor driver faul signal is triggered
+    DISPENSE_MOTOR_UNKNOWN = 309;                           // Dispense error: Unknown motor fail error
+    DISPENSE_WRONG_ANGLE = 310;                             // Dispense error: Device is hold in wrong angle during dispensing
+    DISPENSE_CHARGER_CONNECTED = 311;                       // Dispense error: Charger is connected during dispensing
+    DISPENSE_VIBRATION_FAIL = 312;                          // Dispense error: vibration cannot start or fail
+    DISPENSE_CANNOT_TURN_OFF_BLE = 313;                     // Dispense error: cannot turn off BLE to start dispensing
+    DISPENSE_DOSE_UPDATE_FAIL = 314;                        // Dispense error: Fail to update dose in CA and device config before running dispensing
+    DISPENSE_LAST = 315;                                    // Marker for the end of Dispensing error list
+
+    SDK = 500;                                              // General error from NRF SDK
+}
+
+enum LOG_TYPE {
+    NONE = 0;
+    F_EVENTS = 1;
+    D_EVENTS = 2;
+    ERRORS = 3;
+    CARTRIDGE = 4;
+    DISPENSE = 5;
+    TEST_EVENTS = 6;
+    NBR_OF_LOGS = 7;
+}
+
+enum LOG_READ_TYPE {
+    NO_LOGS = 0;
+    NEW_LOGS = 1;
+    ALL_LOGS = 2;
+}

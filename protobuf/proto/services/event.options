@@ -1,0 +1,9 @@
+
+CartridgeEventData.dose_size_revs int_size:IS_32
+
+BleEventData.mac_address max_size:6 fixed_length:true
+
+TestEventDispense.motor_pwm_percent int_size:IS_8
+TestEventDispense.vib_amp_milli_gravity int_size:IS_16
+TestEventDispense.battery_mv int_size:IS_16
+TestEventDispense.angle_degrees int_size:IS_16

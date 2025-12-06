@@ -1,0 +1,45 @@
+///////////////////////////////////////////////////////////////////////////////////////////
+//
+// CA0103001 data table messages
+//
+// Good to know:
+// 
+// - Never re-use tag number (field)
+// - Never change the data type of field, add a new one instead
+// - If a tag number is removed set it as reserved
+//
+//  message Foo {
+//    reserved 2, 15, 9 to 11;
+//    reserved "foo", "bar";
+//  }
+//
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+syntax = "proto3";
+
+package CA0103001;
+option go_package = "gitlab.com/svensson/common/common-device-data-models.git/generated/go/CA0103001";
+option csharp_namespace = "BluetoothLEExplorer.CA0103001";
+
+import "common/common.proto";
+
+
+message ROData {
+    CartridgeProperty property = 1;
+    Formulation formulation = 2;
+    repeated DoseToRev dose_to_rev = 3;
+    float base_regimen_percentage = 4;
+}
+
+message RWData {
+    PairingInfo pairing_info = 1;
+    Dose dose = 2;
+    Dispense dispense = 3;
+    PinCodeConfig pin_code_config = 4;
+    DosingRegimen regimen = 5;
+}
+
+message CartridgeDataTable {
+    ROData readonlydata = 1;
+    RWData readwritedata = 2;
+}
